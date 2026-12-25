@@ -42,5 +42,13 @@ jobs:
           if (!(Test-Path $blockmap)) { throw "Blockmap not found: $blockmap" }
 
           gh release create "$env:GITHUB_REF_NAME" $installer $blockmap --title "Sys $version" --notes "Windows x64 installer for Sys $version."
+          if ($LASTEXITCODE -ne 0) { throw "Could not create the GitHub release." }
+
+          $releaseJson = gh api "repos/dnxyz/Sys/releases/tags/$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { throw "Could not read the GitHub release assets." }
+          $release = $releaseJson | ConvertFrom-Json
+          $assetNames = @($release.assets | ForEach-Object { $_.name })
+          if ($assetNames -notcontains "Sys.Setup.$version.exe") { throw "The published installer asset is missing." }
+          if ($assetNames -notcontains "Sys.Setup.$version.exe.blockmap") { throw "The published blockmap asset is missing." }
         env:
           GH_TOKEN: ${{ github.token }}

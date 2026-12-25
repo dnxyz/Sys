@@ -1,6 +1,6 @@
 const GITHUB_RELEASE_PATH = "/dnxyz/Sys/releases/download/";
 const TRUSTED_INSTALLER_PATH =
-  /^\/dnxyz\/Sys\/releases\/download\/v?(\d+\.\d+\.\d+)\/Sys%20Setup%20\1\.exe$/;
+  /^\/dnxyz\/Sys\/releases\/download\/v?(\d+\.\d+\.\d+)\/Sys(?:%20Setup%20|\.Setup\.)\1\.exe$/;
 
 function parseVersion(version) {
   const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(version);
@@ -39,10 +39,13 @@ function getUpdateInfo(release, currentVersion) {
     };
   }
 
-  const installerName = `Sys Setup ${latestVersion}.exe`;
-  const installer = release.assets?.find((asset) => asset.name === installerName);
+  const installerNames = [
+    `Sys.Setup.${latestVersion}.exe`,
+    `Sys Setup ${latestVersion}.exe`
+  ];
+  const installer = release.assets?.find((asset) => installerNames.includes(asset.name));
   if (!installer) {
-    throw new Error(`The release is missing its Windows installer: ${installerName}`);
+    throw new Error(`The release is missing its Windows installer: ${installerNames.join(" or ")}`);
   }
 
   return {
@@ -50,7 +53,11 @@ function getUpdateInfo(release, currentVersion) {
     state: "available",
     currentVersion,
     latestVersion,
-    downloadUrl: validateDownloadUrl(installer.browser_download_url, release.tag_name, installerName)
+    downloadUrl: validateDownloadUrl(
+      installer.browser_download_url,
+      release.tag_name,
+      installer.name
+    )
   };
 }
 

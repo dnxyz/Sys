@@ -8,7 +8,29 @@ test("compares numeric version components instead of string order", () => {
   assert.equal(compareVersions("1.1.0", "1.2.0"), -1);
 });
 
-test("returns the matching installer when GitHub has a newer release", () => {
+test("returns the GitHub-normalized installer when a newer release is available", () => {
+  const result = getUpdateInfo(
+    {
+      tag_name: "v1.0.1",
+      draft: false,
+      prerelease: false,
+      assets: [
+        {
+          name: "Sys.Setup.1.0.1.exe",
+          browser_download_url:
+            "https://github.com/dnxyz/Sys/releases/download/v1.0.1/Sys.Setup.1.0.1.exe"
+        }
+      ]
+    },
+    "1.0.0"
+  );
+
+  assert.equal(result.available, true);
+  assert.equal(result.latestVersion, "1.0.1");
+  assert.match(result.downloadUrl, /Sys\.Setup\.1\.0\.1\.exe$/);
+});
+
+test("continues accepting installer asset names with spaces", () => {
   const result = getUpdateInfo(
     {
       tag_name: "v1.0.1",
@@ -26,7 +48,6 @@ test("returns the matching installer when GitHub has a newer release", () => {
   );
 
   assert.equal(result.available, true);
-  assert.equal(result.latestVersion, "1.0.1");
   assert.match(result.downloadUrl, /Sys%20Setup%201\.0\.1\.exe$/);
 });
 
