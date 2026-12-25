@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      name="description"
+      content="Sys — uma experiência simples, pensada nos detalhes."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/sys-icon.svg" />
+    <title>Sys — Seu espaço começa aqui</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Sys, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" fill="none">
+              <path
+                d="M29.5 13.4c-2.1-2.1-5-3.3-8.3-3.3-5.8 0-9.9 3.2-9.9 7.7 0 4.1 3.1 6.1 9.5 7.2 4.4.8 6.1 1.8 6.1 3.5 0 2-2.2 3.3-5.4 3.3-3.7 0-6.8-1.4-9.4-4.1"
+                stroke="currentColor"
+                stroke-width="3.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">sys<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="window-controls" aria-label="Controles da janela">
+          <button class="window-control minimize" type="button" aria-label="Minimizar">−</button>
+          <button class="window-control close" type="button" aria-label="Fechar">×</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="welcome-card" aria-labelledby="page-title">
+          <div class="card-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span id="eyebrow-text">UM BOM COMEÇO</span>
+            </div>
+
+            <div class="view-stack">
+              <div class="welcome-view is-active" id="welcome-view">
+                <h1 id="page-title">Tudo começa<br />por aqui<span class="title-period">.</span></h1>
+                <p class="intro-copy">
+                  Um espaço seu, sem distrações.<br />
+                  Entre e fique à vontade.
+                </p>
+                <button class="primary-button" id="enter-button" type="button">
+                  <span>Entrar</span>
+                  <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+                <p class="quiet-note">SIMPLES ASSIM.</p>
+              </div>
+
+              <div class="login-view" id="login-view" aria-hidden="true">
+                <h1>Que bom<br />ter você<span class="title-period">.</span></h1>
+                <p class="intro-copy">Use seus dados para continuar.</p>
+                <form id="login-form" autocomplete="on">
+                  <label class="field-label" for="login-input">Login</label>
+                  <input
+                    class="text-field"
+                    id="login-input"
+                    name="username"
+                    type="text"
+                    placeholder="Seu nome de usuário"
+                    autocomplete="username"
+                    required
+                  />
+                  <label class="field-label password-label" for="password-input">Senha</label>
+                  <div class="password-wrap">
+                    <input
+                      class="text-field"
+                      id="password-input"
+                      name="password"
+                      type="password"
+                      placeholder="Sua senha"
+                      autocomplete="current-password"
+                      required
+                    />
+                    <button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar senha">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M2.8 12s3.2-5.3 9.2-5.3 9.2 5.3 9.2 5.3-3.2 5.3-9.2 5.3S2.8 12 2.8 12Z" />
+                        <circle cx="12" cy="12" r="2.4" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button class="primary-button login-submit" type="submit">
+                    <span>Continuar</span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                  </button>
+                  <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                </form>
+                <button class="back-button" id="back-button" type="button">
+                  <span aria-hidden="true">←</span> Voltar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-panel" aria-label="Identidade visual Sys">
+            <div class="panel-topline">
+              <span class="panel-index">01 / 01</span>
+              <span class="live-status"><span></span> TUDO EM ORDEM</span>
+            </div>
+
+            <div class="orbit-art" aria-hidden="true">
+              <div class="orbit orbit-outer"></div>
+              <div class="orbit orbit-middle"></div>
+              <div class="orbit orbit-inner"></div>
+              <span class="orbit-dot dot-one"></span>
+              <span class="orbit-dot dot-two"></span>
+              <span class="orbit-cross">+</span>
+              <div class="monogram">
+                <svg viewBox="0 0 112 112" fill="none">
+                  <path
+                    d="M76.8 35.8c-5.5-5.1-12.4-7.7-20.7-7.7-14.4 0-24.8 8-24.8 19.2 0 10.1 7.8 15.2 23.8 18 11 1.9 15.2 4.4 15.2 8.8 0 5.1-5.4 8.3-13.4 8.3-9.2 0-17-3.5-23.4-10.3"
+                    stroke="currentColor"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="panel-caption">
+              <span>FEITO PARA VOCÊ</span>
+              <span class="caption-dash"></span>
+              <span>DESDE O PRIMEIRO OLHAR</span>
+            </div>
+            <div class="panel-watermark">SYS / 001</div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>SYS <span class="footer-divider">/</span> SEU ESPAÇO COMEÇA AQUI</span>
+          <div class="footer-tools">
+            <span class="app-version" id="app-version">SYS DESKTOP</span>
+            <span class="update-status" id="update-status" role="status" aria-live="polite"></span>
+            <button class="update-check" id="check-updates-button" type="button">
+              VERIFICAR ATUALIZAÇÕES
+            </button>
+            <span class="footer-right">DESENHADO COM CALMA <span class="footer-dot">●</span></span>
+          </div>
+        </footer>
+      </main>
+
+      <aside class="update-notice" id="update-notice" aria-live="polite" hidden>
+        <div class="update-notice-head">
+          <span class="update-kicker"><span aria-hidden="true">↗</span> NOVA VERSÃO</span>
+          <button
+            class="update-dismiss"
+            id="dismiss-update-button"
+            type="button"
+            aria-label="Fechar aviso de atualização"
+          >
+            ×
+          </button>
+        </div>
+        <h2>Atualização disponível</h2>
+        <p id="update-version"></p>
+        <button class="primary-button update-download" id="download-update-button" type="button">
+          <span>Baixar instalador</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+      </aside>
+
+      <div class="loading-screen" id="loading-screen" aria-label="Carregando Sys">
+        <div class="loading-content">
+          <div class="loading-logo">
+            <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <path
+                d="M29.5 13.4c-2.1-2.1-5-3.3-8.3-3.3-5.8 0-9.9 3.2-9.9 7.7 0 4.1 3.1 6.1 9.5 7.2 4.4.8 6.1 1.8 6.1 3.5 0 2-2.2 3.3-5.4 3.3-3.7 0-6.8-1.4-9.4-4.1"
+                stroke="currentColor"
+                stroke-width="3.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <span class="loading-wordmark">sys<span>.</span></span>
+          <div class="loading-track"><span></span></div>
+          <span class="loading-caption">PREPARANDO SEU ESPAÇO</span>
+        </div>
+      </div>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "name": "sys-desktop",
+  "version": "1.0.0",
+  "author": "Sys",
+  "description": "Uma experiência de login minimalista para o Sys.",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --win dir --x64",
+    "publish:win": "electron-builder --win nsis --x64 --publish always",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.sys.desktop",
+    "productName": "Sys",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "update-checker.cjs",
+      "assets/sys-icon.svg"
+    ],
+    "win": {
+      "icon": "assets/sys.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "dnxyz",
+        "repo": "Sys",
+        "releaseType": "release"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
