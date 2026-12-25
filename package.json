@@ -1,6 +1,6 @@
 {
   "name": "sys-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Sys",
   "description": "Uma experiência de login minimalista para o Sys.",
   "main": "main.cjs",
@@ -8,7 +8,7 @@
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64",
     "dist:dir": "electron-builder --win dir --x64",
-    "publish:win": "electron-builder --win nsis --x64 --publish always",
+    "publish:win": "electron-builder --win nsis --x64 --publish never",
     "test": "node --test"
   },
   "devDependencies": {
