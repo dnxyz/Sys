@@ -70,14 +70,6 @@ app.whenReady().then(() => {
     await shell.openExternal(validateDownloadUrl(downloadUrl));
   });
 
-  ipcMain.on("sys:minimize", (event) => {
-    BrowserWindow.fromWebContents(event.sender)?.minimize();
-  });
-
-  ipcMain.on("sys:close", (event) => {
-    BrowserWindow.fromWebContents(event.sender)?.close();
-  });
-
   createWindow();
 
   app.on("activate", () => {

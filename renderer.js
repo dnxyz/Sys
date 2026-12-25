@@ -8,8 +8,6 @@ const backButton = document.querySelector("#back-button");
 const loginForm = document.querySelector("#login-form");
 const formMessage = document.querySelector("#form-message");
 const eyebrowText = document.querySelector("#eyebrow-text");
-const minimizeButton = document.querySelector(".window-control.minimize");
-const closeButton = document.querySelector(".window-control.close");
 const appVersion = document.querySelector("#app-version");
 const updateStatus = document.querySelector("#update-status");
 const checkUpdatesButton = document.querySelector("#check-updates-button");
@@ -17,15 +15,27 @@ const updateNotice = document.querySelector("#update-notice");
 const updateVersion = document.querySelector("#update-version");
 const downloadUpdateButton = document.querySelector("#download-update-button");
 const dismissUpdateButton = document.querySelector("#dismiss-update-button");
+const eyebrow = eyebrowText.closest(".eyebrow");
+const visualPanel = document.querySelector(".visual-panel");
 let isCheckingForUpdates = false;
 let hideUpdateNoticeTimer;
+let eyebrowTimer;
+
+function updateEyebrow(label) {
+  window.clearTimeout(eyebrowTimer);
+  eyebrow.classList.add("is-changing");
+  eyebrowTimer = window.setTimeout(() => {
+    eyebrowText.textContent = label;
+    window.requestAnimationFrame(() => eyebrow.classList.remove("is-changing"));
+  }, 110);
+}
 
 function showLogin() {
   welcomeView.classList.add("is-leaving");
   loginView.classList.add("is-active");
   welcomeView.setAttribute("aria-hidden", "true");
   loginView.setAttribute("aria-hidden", "false");
-  eyebrowText.textContent = "SUA CONTA SYS";
+  updateEyebrow("SUA CONTA SYS");
   formMessage.textContent = "";
   loginInput.focus();
 }
@@ -35,7 +45,7 @@ function showWelcome() {
   welcomeView.classList.remove("is-leaving");
   loginView.setAttribute("aria-hidden", "true");
   welcomeView.setAttribute("aria-hidden", "false");
-  eyebrowText.textContent = "UM BOM COMEÇO";
+  updateEyebrow("PLATAFORMA DE JOGOS");
   formMessage.textContent = "";
   passwordInput.value = "";
   enterButton.focus();
@@ -59,12 +69,17 @@ loginForm.addEventListener("submit", (event) => {
     "A conexão com o serviço de autenticação ainda não foi configurada.";
 });
 
-minimizeButton.addEventListener("click", () => {
-  window.sysDesktop?.minimize();
+visualPanel.addEventListener("pointermove", (event) => {
+  const bounds = visualPanel.getBoundingClientRect();
+  const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+  const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+  visualPanel.style.setProperty("--pointer-x", `${x}%`);
+  visualPanel.style.setProperty("--pointer-y", `${y}%`);
 });
 
-closeButton.addEventListener("click", () => {
-  window.sysDesktop?.close();
+visualPanel.addEventListener("pointerleave", () => {
+  visualPanel.style.setProperty("--pointer-x", "50%");
+  visualPanel.style.setProperty("--pointer-y", "50%");
 });
 
 function showUpdateNotice(release) {
