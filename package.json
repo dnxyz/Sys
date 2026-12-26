@@ -1,6 +1,6 @@
 {
   "name": "sys-desktop",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "Sys",
   "description": "Uma experiência de login minimalista para o Sys.",
   "main": "main.cjs",
@@ -27,11 +27,12 @@
       "index.html",
       "styles.css",
       "renderer.js",
-      "update-checker.cjs",
+      "update-service.cjs",
       "assets/sys-icon.svg"
     ],
     "win": {
       "icon": "assets/sys.ico",
+      "artifactName": "Sys.Setup.${version}.${ext}",
       "target": [
         {
           "target": "nsis",
@@ -54,5 +55,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

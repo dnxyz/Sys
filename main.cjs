@@ -1,50 +1,19 @@
-const { app, BrowserWindow, ipcMain, net, shell } = require("electron");
+const { app, BrowserWindow, ipcMain } = require("electron");
+const { autoUpdater } = require("electron-updater");
 const path = require("node:path");
-const { getUpdateInfo, validateDownloadUrl } = require("./update-checker.cjs");
+const { createUpdateService } = require("./update-service.cjs");
 
-const REPOSITORY_API_URL = "https://api.github.com/repos/dnxyz/Sys";
-const LATEST_RELEASE_API_URL = `${REPOSITORY_API_URL}/releases/latest`;
-const GITHUB_HEADERS = {
-  Accept: "application/vnd.github+json",
-  "User-Agent": "Sys-Desktop",
-  "X-GitHub-Api-Version": "2022-11-28"
-};
-
-async function checkForUpdates() {
-  const currentVersion = app.getVersion();
-  const response = await net.fetch(LATEST_RELEASE_API_URL, {
-    headers: GITHUB_HEADERS
-  });
-
-  if (response.status === 404) {
-    const repositoryResponse = await net.fetch(REPOSITORY_API_URL, {
-      headers: GITHUB_HEADERS
-    });
-
-    if (!repositoryResponse.ok) {
-      throw new Error(
-        `GitHub returned ${repositoryResponse.status} while checking the Sys repository.`
-      );
-    }
-
-    return {
-      available: false,
-      state: "unpublished",
-      currentVersion,
-      latestVersion: null
-    };
-  }
-
-  if (!response.ok) {
-    throw new Error(`GitHub returned ${response.status} while checking for updates.`);
-  }
-
-  const release = await response.json();
-  return getUpdateInfo(release, currentVersion);
+autoUpdater.autoDownload = false;
+autoUpdater.autoInstallOnAppQuit = false;
+autoUpdater.allowPrerelease = false;
+if (process.platform === "win32") {
+  autoUpdater.installDirectory = path.dirname(process.execPath);
 }
 
+let mainWindow;
+
 function createWindow() {
-  const window = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 1120,
     height: 760,
     minWidth: 820,
@@ -60,14 +29,25 @@ function createWindow() {
     }
   });
 
-  window.loadFile("index.html");
+  mainWindow.loadFile("index.html");
 }
 
 app.whenReady().then(() => {
+  const updateService = createUpdateService({ app, autoUpdater });
   ipcMain.handle("sys:get-version", () => app.getVersion());
-  ipcMain.handle("sys:check-updates", checkForUpdates);
-  ipcMain.handle("sys:open-update", async (_event, downloadUrl) => {
-    await shell.openExternal(validateDownloadUrl(downloadUrl));
+  ipcMain.handle("sys:check-updates", () => updateService.checkForUpdates());
+  ipcMain.handle("sys:install-update", () => updateService.installUpdate());
+
+  autoUpdater.on("download-progress", (progress) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send("sys:update-progress", {
+        percent: progress.percent
+      });
+    }
+  });
+
+  autoUpdater.on("error", (error) => {
+    console.error("Não foi possível atualizar o Sys:", error);
   });
 
   createWindow();

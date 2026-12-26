@@ -14,6 +14,9 @@ const checkUpdatesButton = document.querySelector("#check-updates-button");
 const updateNotice = document.querySelector("#update-notice");
 const updateVersion = document.querySelector("#update-version");
 const downloadUpdateButton = document.querySelector("#download-update-button");
+const downloadUpdateLabel = document.querySelector("#download-update-label");
+const updateProgress = document.querySelector("#update-progress");
+const updateProgressBar = document.querySelector("#update-progress-bar");
 const dismissUpdateButton = document.querySelector("#dismiss-update-button");
 const eyebrow = eyebrowText.closest(".eyebrow");
 const visualPanel = document.querySelector(".visual-panel");
@@ -84,7 +87,6 @@ visualPanel.addEventListener("pointerleave", () => {
 
 function showUpdateNotice(release) {
   updateVersion.textContent = `A versão ${release.latestVersion} já está pronta.`;
-  updateNotice.dataset.downloadUrl = release.downloadUrl;
   updateNotice.hidden = false;
   window.requestAnimationFrame(() => updateNotice.classList.add("is-visible"));
 }
@@ -142,12 +144,33 @@ checkUpdatesButton.addEventListener("click", () => {
 });
 
 downloadUpdateButton.addEventListener("click", async () => {
+  downloadUpdateButton.disabled = true;
+  dismissUpdateButton.disabled = true;
+  downloadUpdateLabel.textContent = "Baixando atualização...";
+  updateProgress.hidden = false;
+  updateProgressBar.style.width = "0%";
+  updateProgress.setAttribute("aria-valuenow", "0");
+  updateStatus.textContent = "Baixando a atualização...";
+
   try {
-    await window.sysDesktop.openUpdate(updateNotice.dataset.downloadUrl);
+    await window.sysDesktop.installUpdate();
+    downloadUpdateLabel.textContent = "Instalando e reiniciando...";
+    updateStatus.textContent = "Instalando a atualização e reiniciando o Sys...";
   } catch (error) {
-    console.error("Não foi possível abrir o instalador do Sys:", error);
-    updateStatus.textContent = "Não foi possível abrir o instalador. Tente novamente.";
+    console.error("Não foi possível instalar a atualização do Sys:", error);
+    downloadUpdateButton.disabled = false;
+    dismissUpdateButton.disabled = false;
+    downloadUpdateLabel.textContent = "Tentar novamente";
+    updateProgress.hidden = true;
+    updateStatus.textContent = "Falha ao atualizar. Verifique a conexão e tente novamente.";
   }
+});
+
+window.sysDesktop?.onUpdateProgress((progress) => {
+  const percent = Math.max(0, Math.min(100, Math.round(progress.percent)));
+  updateProgressBar.style.width = `${percent}%`;
+  updateProgress.setAttribute("aria-valuenow", String(percent));
+  downloadUpdateLabel.textContent = `Baixando atualização... ${percent}%`;
 });
 
 dismissUpdateButton.addEventListener("click", hideUpdateNotice);

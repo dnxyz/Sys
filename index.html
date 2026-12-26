@@ -177,9 +177,21 @@
         <h2>Atualização disponível</h2>
         <p id="update-version"></p>
         <button class="primary-button update-download" id="download-update-button" type="button">
-          <span>Baixar instalador</span>
+          <span id="download-update-label">Atualizar e reiniciar</span>
           <span class="button-arrow" aria-hidden="true">↗</span>
         </button>
+        <div
+          class="update-progress"
+          id="update-progress"
+          role="progressbar"
+          aria-label="Progresso da atualização"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          hidden
+        >
+          <span id="update-progress-bar"></span>
+        </div>
       </aside>
 
       <div class="loading-screen" id="loading-screen" aria-label="Carregando Sys">

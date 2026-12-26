@@ -997,6 +997,33 @@ h1 {
   height: 44px;
 }
 
+.update-download:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.update-progress {
+  height: 4px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.update-progress[hidden] {
+  display: none;
+}
+
+.update-progress > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  box-shadow: 0 0 9px rgba(197, 242, 115, 0.4);
+  transition: width 180ms ease;
+}
+
 .loading-screen {
   position: absolute;
   z-index: 5;
