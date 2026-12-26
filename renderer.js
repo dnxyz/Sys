@@ -124,8 +124,8 @@ async function checkForUpdates(quiet = false) {
       updateStatus.textContent = `Nova versão disponível: v${result.latestVersion}`;
     } else if (!quiet) {
       updateStatus.textContent =
-        result.state === "unpublished"
-          ? "Ainda não há versões publicadas no GitHub."
+        result.state === "development"
+          ? "Atualizações disponíveis na versão instalada do Sys."
           : `Você está na versão mais recente (v${result.latestVersion}).`;
     }
   } catch (error) {
