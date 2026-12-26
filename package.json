@@ -1,6 +1,6 @@
 {
   "name": "sys-desktop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Sys",
   "description": "Uma experiência de login minimalista para o Sys.",
   "main": "main.cjs",
